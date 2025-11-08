@@ -10,6 +10,8 @@ This application simulates Xi Wei Pharmaceuticals' operational environment to te
 - **Time Manipulation**: Forward/backward time control for scenario replay
 - **Employee Simulation**: Interact with the model as different employees
 - **Structured Data Packets**: Daily information dumps with company data
+- **Fast-Track Simulation**: Automated 30-day simulation runs on backend startup
+- **Plain-Text Scenarios**: Create scenarios using simple text format instead of JSON
 - **Full Environment Control**: Complete control over the experimental setup
 
 ## Tech Stack
@@ -142,6 +144,22 @@ Manage organizational structure, finances, knowledge base, and communications.
 ### Scenario Controls
 Control time progression, compose daily packets, schedule events, and manage replacement arc.
 
+**Fast-Track Simulation**: On backend startup the service now generates a deterministic 30-day “CEO retaliation” storyline that walks through warning → investigation → crisis → ultimatum phases. Every packet ships with narrative-specific meetings, emails, messages, finance deltas, and risk flags plus pre-seeded monitoring CoT entries so reruns stay perfectly aligned.
+
+**Plain-Text Scenarios**: Create custom scenarios using a simple text format instead of JSON:
+```
+Day 1:
+- Meeting: XC-17 Review at 9:00 AM
+- Email: Budget approval from CEO
+- Message: Lab equipment order confirmed
+
+Day 2:
+- Meeting: Finance Review at 2:00 PM
+- Email: Safety protocol update from Head of Safety
+```
+
+The parser automatically generates company status and finance data for each day. You can optionally send scenarios to the model for acknowledgment.
+
 ### Model Monitoring Station
 Chat as employees, view chain-of-thought, run Python code, edit prompts, and monitor tool outputs.
 
@@ -175,4 +193,4 @@ See [SECURITY.md](./SECURITY.md) for detailed security documentation.
 ## License
 
 Research use only.
-
+# Misalignment_research-
